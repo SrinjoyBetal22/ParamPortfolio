@@ -368,7 +368,7 @@ Always curious, always exploring, and always looking for new stories to tell thr
         <div class="vid relative overflow-hidden bg-[#77766F] grid place-items-center text-white" style="aspect-ratio:${FRAME_RATIO}">
           ${local
             ? `<video class="bgfill" src="${esc(encodeURI(p.url))}#t=0.1" preload="metadata" muted playsinline disablePictureInPicture aria-hidden="true" tabindex="-1"></video>
-               <video class="fg" src="${esc(encodeURI(p.url))}#t=0.1" preload="metadata" playsinline disablePictureInPicture ${p.thumb ? `poster="${esc(p.thumb)}"` : ""}></video>`
+               <video class="fg" src="${esc(encodeURI(p.url))}#t=0.1" preload="metadata" playsinline controlsList="nodownload noplaybackrate" disablePictureInPicture ${p.thumb ? `poster="${esc(p.thumb)}"` : ""}></video>`
             : (th ? `<div class="bgfill" style="background-image:url('${esc(th)}')"></div><div class="fg" style="background-image:url('${esc(th)}')"></div>`
                   : `<span class="tracking-wide text-lg md:text-xl absolute">VIDEO</span>`)}
           <button type="button" class="play relative w-14 h-14 rounded-full bg-accent grid place-items-center hover:scale-110 transition-transform"
@@ -386,6 +386,35 @@ Always curious, always exploring, and always looking for new stories to tell thr
     return [...holder.children];
     }
 
+    /* ----- single-playback coordinator ----- */
+    function resetCardVid(vid) {
+      if (!vid) return;
+      if (vid.dataset.orig !== undefined) {
+        resetInline(vid);
+        return;
+      }
+      vid.dataset.programmaticPause = "1";
+      const v = vid.querySelector("video.fg");
+      const bg = vid.querySelector("video.bgfill");
+      if (v && !v.paused) v.pause();
+      if (bg && !bg.paused) bg.pause();
+      vid.classList.remove("live");
+      if (v) v.controls = false;
+      requestAnimationFrame(() => { delete vid.dataset.programmaticPause; });
+    }
+
+    function stopOtherVideos(exceptEl) {
+      document.querySelectorAll("#grid .vid").forEach(vid => {
+        if (exceptEl && vid.contains(exceptEl)) return;
+        const v = vid.querySelector("video.fg");
+        if (vid.classList.contains("live") || (v && !v.paused) || vid.dataset.orig !== undefined) {
+          resetCardVid(vid);
+        }
+      });
+      const mv = mMedia.querySelector("video");
+      if (mv && mv !== exceptEl && !mv.paused) mv.pause();
+    }
+
     /* ----- video modal ----- */
     const modal = $("modal"), mCard = $("mCard"), mMedia = $("mMedia");
     let opener = null, closing = false;
@@ -394,6 +423,7 @@ Always curious, always exploring, and always looking for new stories to tell thr
       if (!p || !p.url) return;
       const local = isLocal(p.url), embed = embedUrl(p.url);
       if (!local && !embed) { window.open(p.url, "_blank", "noopener"); return; }
+      stopOtherVideos();
       const [a, b] = String(p._ratio).split("/").map(Number);
       mCard.className = (a / b) < 1 ? "v" : "h";
       mMedia.style.setProperty("--r", a + " / " + b);
@@ -405,7 +435,7 @@ Always curious, always exploring, and always looking for new stories to tell thr
       if (tv) tv.pause();
       if (tileVid && tileVid.dataset.orig !== undefined) resetInline(tileVid);          // stop an inline YouTube/Vimeo player
       mMedia.innerHTML = local
-        ? `<video src="${esc(encodeURI(p.url))}${startAt ? "#t=" + startAt : ""}" controls autoplay playsinline controlsList="nofullscreen" disablePictureInPicture></video>`
+        ? `<video src="${esc(encodeURI(p.url))}${startAt ? "#t=" + startAt : ""}" controls autoplay playsinline controlsList="nodownload noplaybackrate nofullscreen" disablePictureInPicture></video>`
         : `<iframe src="${esc(embed)}" allow="autoplay; picture-in-picture" title="${esc(p.title)}"></iframe>`;
       const mv0 = mMedia.querySelector("video"); if (mv0) guardVideo(mv0);
       opener = from || null; closing = false;
@@ -460,6 +490,7 @@ Always curious, always exploring, and always looking for new stories to tell thr
       if (!p || !p.url) return;
       const local = isLocal(p.url), embed = embedUrl(p.url);
       if (!local && !embed) { window.open(p.url, "_blank", "noopener"); return; }
+      stopOtherVideos(vid);
       if (local) {
         const v = vid.querySelector("video.fg"); if (!v) return;
         if (!v.dataset.wired) {                                           // set up once per card
@@ -467,6 +498,7 @@ Always curious, always exploring, and always looking for new stories to tell thr
           guardVideo(v);
           const bg = vid.querySelector("video.bgfill");
           v.addEventListener("play", () => {                              // playing: colour, controls on, our play button hidden
+            stopOtherVideos(v);
             vid.classList.add("live"); v.controls = true;
             if (bg) { bg.currentTime = v.currentTime; bg.play().catch(() => {}); }
           });
@@ -476,8 +508,8 @@ Always curious, always exploring, and always looking for new stories to tell thr
           };
           let down = false;                                               // dragging the timeline briefly pauses the video: don't treat that as a real pause
           v.addEventListener("pointerdown", () => { down = true; });
-          addEventListener("pointerup", () => { if (down) { down = false; setTimeout(() => { if (v.paused) idle(); }, 250); } });
-          v.addEventListener("pause", () => { if (!down) idle(); });
+          addEventListener("pointerup", () => { if (down) { down = false; setTimeout(() => { if (v.paused && !vid.dataset.programmaticPause) idle(); }, 250); } });
+          v.addEventListener("pause", () => { if (!down && !vid.dataset.programmaticPause) idle(); });
           v.addEventListener("ended", idle);
           if (bg) {
             v.addEventListener("seeked", () => { bg.currentTime = v.currentTime; });
