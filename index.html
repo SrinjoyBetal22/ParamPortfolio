@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parameshwar Halder – Cinematographer</title>
+
+  <!-- Apply saved / system theme before paint (no flash) -->
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.classList.add("dark");
+    } catch (e) {}
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind (CDN for development) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            bg: "var(--bg)", surface: "var(--surface)", ink: "var(--ink)",
+            muted: "var(--muted)", line: "var(--line)", accent: "var(--accent)"
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', "Georgia", "serif"],
+            sans: ["Inter", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Colour tokens from your COLOR.svg -->
+  <style>
+    :root { --bg:#F5F3EE; --surface:#FFFFFF; --ink:#242421; --muted:#77766F; --line:#DEDCD4; --accent:#C58B45; }
+    .dark { --bg:#171816; --surface:#222320; --ink:#F5F3EE; --muted:#A3A39B; --line:#383934; --accent:#D5A15E; color-scheme: dark; }
+    html { scroll-padding-top: 80px; }
+    html, body { overflow-x: clip; }
+    /* name scales so "PARAMESHWAR HALDER" stays on one line */
+    #name { font-size: clamp(1.55rem, 6.2vw, 4.1rem); white-space: nowrap; }
+    @media (min-width: 1024px) {
+      #name { font-size: clamp(2rem, calc((100vw - 540px) / 14.5), 4.25rem); }
+    }
+    /* translucent, blurred navbar (70% of the surface colour) */
+    .nav-glass { background: color-mix(in srgb, var(--surface) 70%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  </style>
+</head>
+
+<body class="bg-bg text-ink font-sans antialiased">
+
+
+  <!-- NAV -->
+  <header id="nav" class="nav-glass sticky top-0 z-20 h-[64px] md:h-[80px] border-b border-line backdrop-blur-md">
+    <nav class="relative h-full flex items-center justify-start sm:justify-center gap-3 sm:gap-6 md:gap-14 pl-4 sm:pl-0 text-[13px] sm:text-base md:text-xl font-medium tracking-wide">
+      <a href="#about" class="py-3 hover:text-accent">ABOUT</a>
+      <a href="#projects" class="py-3 hover:text-accent">PROJECTS</a>
+      <a href="#contact" class="py-3 hover:text-accent">CONTACT</a>
+      <button id="themeBtn" type="button" aria-label="Toggle light / dark theme"
+              class="absolute right-4 md:right-10 top-1/2 -translate-y-1/2 w-11 h-8 md:w-14 md:h-10 rounded-lg bg-ink text-bg grid place-items-center hover:opacity-85 transition-opacity">
+        <svg class="dark:hidden w-4 h-4 md:w-5 md:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="hidden dark:block w-4 h-4 md:w-5 md:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- HERO PHOTO STRIP -->
+  <div id="strip" class="relative h-[140px] md:h-[300px] overflow-hidden" aria-hidden="true"></div>
+
+  <!-- ABOUT -->
+  <section id="about" class="px-5 md:px-10">
+    <div class="max-w-[1280px] mx-auto py-16 md:py-[110px]">
+      <h2 class="label">About</h2>
+      <div class="mt-10 md:mt-16 grid lg:grid-cols-[375px_1fr] gap-6 lg:gap-10 items-stretch">
+        <div id="aboutFrame" class="overflow-hidden rounded-[20px] w-full max-w-[300px] lg:max-w-none aspect-[375/417] lg:aspect-auto lg:h-full">
+          <img id="aboutPhoto" alt="" class="w-full h-full object-cover will-change-transform">
+        </div>
+        <div id="aboutContent" class="min-w-0 flex flex-col justify-between py-1">
+          <h1 id="name" class="font-serif font-bold uppercase leading-[0.95]"></h1>
+          <div id="bio" class="mt-5 max-w-[62ch] text-muted text-base md:text-[19px] leading-relaxed space-y-3.5"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="px-5 md:px-10 border-t border-muted">
+    <div class="max-w-[1280px] mx-auto py-16 md:py-[110px]">
+      <h2 class="label">Projects</h2>
+      <div id="grid" class="mt-10 md:mt-16"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="px-5 md:px-10 border-t border-muted">
+    <div class="max-w-[1280px] mx-auto py-16 md:py-[110px]">
+      <h2 class="label">Contact</h2>
+      <ul id="contactList" class="mt-10 md:mt-16 border-t border-line"></ul>
+    </div>
+  </section>
+
+  <style>
+    /* Section headings: wide-tracked, light caps */
+    /* ===== character animations ===== */
+
+    /* 2. name reveal (letters rise from behind a mask) */
+    .word { display: inline-block; white-space: nowrap; }
+    .mask { display: inline-block; overflow: hidden; vertical-align: top; padding: .07em 0; margin: -.07em 0; }
+    .ltr { display: inline-block; transform: translateY(110%); animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes rise { to { transform: none; } }
+
+    /* camera-reel photo strip */
+    .reel { position: relative; --band: 20px; display: flex; height: 100%; width: max-content; animation: reel 60s linear infinite; will-change: transform; }
+    @media (max-width: 767px) { .reel { --band: 12px; } }
+    /* minimal film-strip edges: a soft dark band with small sprocket holes, top and bottom */
+    .reel::before, .reel::after { content: ""; position: absolute; left: 0; width: 100%; height: var(--band); z-index: 3; pointer-events: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20' preserveAspectRatio='none'><path fill='%23171816' fill-opacity='.6' fill-rule='evenodd' d='M0 0h28v20H0z M9 6h10a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z'/></svg>");
+      background-size: var(--pitch, 28px) 100%; background-repeat: repeat-x; }
+    .reel::before { top: 0; }
+    .reel::after { bottom: 0; }
+    /* thin frame divider between photos */
+    .reel > div { position: relative; }
+    .reel > div::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 2px; background: rgba(23,24,22,.5); z-index: 2; pointer-events: none; }
+    @keyframes reel { to { transform: translateX(calc(-1 * var(--set))); } }
+    #strip:hover .reel { animation-play-state: paused; }
+
+    /* 6. rack focus: the other tiles soften while one is hovered */
+    @media (hover: hover) {
+      #grid:has(.card:hover) .card.in:not(:hover) { opacity: .75; filter: blur(1px); }
+    }
+
+    /* 8. contact rows: gold line draws in, icon + text slide apart */
+    #contactList li { position: relative; }
+    #contactList li::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    #contactList li:hover::after { transform: scaleX(1); }
+    #contactList li a span { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+    #contactList li a svg { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+    #contactList li:hover a span { transform: translateX(10px); }
+    #contactList li:hover a svg { transform: translateX(-10px); }
+
+  
+
+    @media (prefers-reduced-motion: reduce) {
+      .ltr { transform: none; animation: none; }
+      .reel { animation: none; }
+    }
+
+    /* ===== video modal ===== */
+    html { scrollbar-gutter: stable; }
+    #modal { display: none; position: fixed; inset: 0; z-index: 120; align-items: center; justify-content: center; padding: 16px; }
+    #modal.show { display: flex; }
+    #mBackdrop { position: absolute; inset: 0; background: rgba(12,12,11,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s ease; }
+    #mCard { position: relative; display: flex; flex-direction: column; max-height: 92vh; max-width: min(96vw, 1100px); overflow: hidden;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.5);
+      opacity: 0; transform: translateY(14px) scale(.97); transition: opacity .25s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
+    #modal.open #mBackdrop { opacity: 1; }
+    #modal.open #mCard { opacity: 1; transform: none; }
+    #mClose { position: absolute; top: 12px; right: 12px; z-index: 5; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(20,20,18,.55); color: #fff; border: 0; transition: background .2s, transform .2s; }
+    #mClose:hover { background: rgba(20,20,18,.8); transform: scale(1.06); }
+    #mInfo { flex: none; padding: 24px 26px 28px; overflow: auto; }
+    #mTitle { font-family: Inter, sans-serif; text-transform: uppercase; font-weight: 500; font-size: 1.4rem; line-height: 1.15; padding-right: 36px; }
+    #mText { margin-top: 12px; color: var(--muted); font-size: 1rem; line-height: 1.6; }
+    #mMedia { position: relative; flex: none; background: #000; aspect-ratio: var(--r, 16 / 9); }
+    #mMedia video, #mMedia iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; background: #000; }
+    #mCard.h #mMedia { order: -1; width: min(92vw, 960px); max-height: 66vh; }
+    #mCard.v { width: min(92vw, 520px); }
+    #mCard.v #mMedia { order: -1; width: 100%; height: min(62vh, 560px); aspect-ratio: auto; }
+    @media (max-width: 767px) { #mInfo { max-height: 30vh; } }
+    @media (min-width: 768px) {
+      #mCard.v { flex-direction: row; width: auto; }
+      #mCard.v #mMedia { order: 0; width: auto; height: min(80vh, 760px); aspect-ratio: var(--r, 16 / 9); }
+      #mCard.v #mInfo { width: 340px; display: flex; flex-direction: column; justify-content: center; padding: 36px; }
+      #mTitle { font-size: 1.7rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { #mBackdrop, #mCard { transition: none; } }
+
+    /* cards fade + rise into view */
+    .card.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease, border-color .3s ease, box-shadow .3s ease, filter .4s ease; }
+    .card.reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .card.reveal { opacity: 1; transform: none; transition: border-color .3s ease, box-shadow .3s ease; } }
+    /* tiles: the cover fills the frame; once playing, the whole video is shown */
+    #grid { display: grid; gap: 20px; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+    @media (max-width: 559px) { #grid { gap: 16px; } }
+    /* every video sits uncropped inside the same frame; a blurred, enlarged copy fills the leftover space */
+    .vid .bgfill { position: absolute; inset: -12%; width: 124%; height: 124%; object-fit: cover; background-size: cover; background-position: center;
+      filter: blur(22px) brightness(.72) saturate(1.1); pointer-events: none; }
+    .vid .fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background-size: contain; background-repeat: no-repeat; background-position: center; }
+    .vid.live video.fg { background: transparent; }
+    .vid.live .play { display: none; }
+    /* black-and-white covers; colour comes in on hover, and while a video is playing */
+    .vid:not(.live) .fg { filter: grayscale(1); transition: filter .5s ease, transform .6s ease; }
+    .vid:not(.live) .bgfill { filter: grayscale(1) blur(22px) brightness(.72) saturate(1.1); transition: filter .5s ease, transform .6s ease; }
+    .card:hover .vid:not(.live) .fg { filter: grayscale(0); }
+    .card:hover .vid:not(.live) .bgfill { filter: grayscale(0) blur(22px) brightness(.72) saturate(1.1); }
+    /* project card hover (subtle) */
+    .card { transition: border-color .3s ease, box-shadow .3s ease; }
+    .card:hover { border-color: var(--accent); box-shadow: 0 18px 40px -20px rgba(0,0,0,.45); }
+    .card .vid video { transition: transform .6s ease; }
+    .card:hover .vid video:not([controls]) { transform: scale(1.04); }
+    .card:hover .play { transform: scale(1.1); }
+    .card h3 { transition: color .3s ease; }
+    .card:hover h3 { color: var(--accent); }
+    .label { text-transform: uppercase; font-weight: 300; letter-spacing: .6em; font-size: 1.25rem; }
+    @media (min-width: 768px) { .label { font-size: 2rem; } }
+  </style>
+
+  <!-- VIDEO MODAL -->
+  <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-hidden="true">
+    <div id="mBackdrop"></div>
+    <div id="mCard" class="h">
+      <button id="mClose" type="button" aria-label="Close video">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="mInfo">
+        <h3 id="mTitle"></h3>
+        <p id="mText"></p>
+      </div>
+      <div id="mMedia"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       EDIT THIS BLOCK – all content on the page comes from here
+       ========================================================= */
+    const SITE = {
+      name: "Parameshwar Halder",
+      role: "Cinematographer",
+      bio: `I’m Parameshwar Halder, a Mumbai-based Director of Photography driven by a passion for visual storytelling and the art of cinema.
+
+My journey began with a camera and a curiosity to see the world differently. What started as an interest in photography gradually evolved into a deeper exploration of filmmaking, where light, shadow, composition, colour, and movement became my language of expression.
+
+As a self-taught cinematographer, I’ve worked across commercials, independent feature films, documentaries, and non-fiction projects. Each experience has shaped my understanding of visual storytelling and strengthened my approach to creating meaningful images.
+
+I believe cinematography goes beyond what the camera captures. It’s about what an image makes you feel. It’s about finding the right perspective, creating an atmosphere, and translating a director’s vision into a visual experience.
+
+Always curious, always exploring, and always looking for new stories to tell through the lens.`,
+      photo: "images/about.jpg",
+      phone: "9038057819",
+      email: "param9038@gmail.com",
+      location: "Mumbai, India"
+    };
+
+    // Top photo strip: images/hero-1.jpg … hero-9.jpg. Each slot takes the shape of its photo automatically
+    // (w is only a fallback, used if a photo fails to load).
+    const HERO = [
+      { src: "images/hero-1.jpg", w: 171 },
+      { src: "images/hero-2.jpg", w: 225 },
+      { src: "images/hero-3.jpg", w: 300 },
+      { src: "images/hero-4.jpg", w: 195 },
+      { src: "images/hero-5.jpg", w: 225 },
+      { src: "images/hero-6.jpg", w: 201 },
+      { src: "images/hero-7.jpg", w: 225 },
+      { src: "images/hero-8.jpg", w: 198 },
+      { src: "images/hero-9.jpg", w: 180 }
+    ];
+
+    // Shape of the video frame on each card: "9 / 16" = tall (phone videos), "4 / 5" = shorter, "16 / 9" = wide.
+    const COLUMNS = 3;             // cards per row on desktop (tablets show 2, phones 1)
+    const FRAME_RATIO = "4 / 5";   // the video frame on every card is this shape. Any video fits inside it; the spare space is filled with a blurred copy.
+    const VIDEO_RATIO = "9 / 16";   // default shape, used for cards that have no video yet
+    // Each card's frame follows its own video automatically (vertical, square or landscape).
+    // For YouTube / Vimeo links the page can't read the shape, so it assumes "16 / 9";
+    // add  ratio: "9 / 16"  to a project line to override.
+
+    // ADD a project: copy one line and paste it below the last.  REMOVE: delete its line.  Keep the commas.
+    // url   = a video file in your folder, e.g. "projects/film-1.mp4" (plays on the page), or a YouTube / Vimeo link;
+    //         any other link opens in a new tab
+    // thumb = optional cover image, e.g. "images/p1.jpg" (YouTube covers are picked up automatically)
+    const PROJECTS = [
+      { title: "Campus Film 1", text: "", url: "Projects/Campa 2.mp4", thumb: "" },
+      { title: "Campus Film 2", text: "", url: "Projects/Campa 1.mp4", thumb: "" },
+      { title: "Campus Film 3", text: "", url: "Projects/CampusSportReel_Online1_HR.mp4", thumb: "" },
+      { title: "Angana Trends Ethnic 1", text: "", url: "Projects/ANGANA Final 19062026.mp4", thumb: "" },
+      { title: "Bosco Trends Ethnic 2", text: "", url: "Projects/BOSCO Final 19062026.mp4", thumb: "" },
+      { title: "Shantanu Trends Denim 3", text: "", url: "Projects/SHANTANU Final 30092026.mp4", thumb: "" },
+      { title: "ZEEL Rainwear", text: "", url: "Projects/Zeel Dcut.mp4", thumb: "" },
+      { title: "Nilkamal Film 1", text: "", url: "Projects/Ullu Bana Rahe Ho.mp4", thumb: "" },
+      { title: "Nilkamal Film 2", text: "", url: "Projects/Phaaltu Ke Reel Bana Rahe Ho.mp4", thumb: "" },
+      { title: "Girleen", text: "", url: "Projects/Girleen_HD_Landscape_30secV2.mp4", thumb: "" },
+    ];
+    /* ===================== END EDIT ===================== */
+
+
+    /* ---------------- Rendering (no need to edit) ---------------- */
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    document.title = SITE.name + " – " + SITE.role;
+    (function () {                                   // name reveal: letters rise one by one
+      const nm = $("name"); nm.setAttribute("aria-label", SITE.name); nm.textContent = "";
+      let k = 0;
+      SITE.name.split(" ").forEach((w, wi, arr) => {
+        const word = document.createElement("span"); word.className = "word"; word.setAttribute("aria-hidden", "true");
+        [...w].forEach(ch => {
+          const m = document.createElement("span"); m.className = "mask";
+          const l = document.createElement("span"); l.className = "ltr"; l.textContent = ch;
+          l.style.animationDelay = (0.15 + k++ * 0.045) + "s"; m.appendChild(l); word.appendChild(m);
+        });
+        nm.appendChild(word); if (wi < arr.length - 1) nm.appendChild(document.createTextNode(" "));
+      });
+    })();
+    $("bio").innerHTML = SITE.bio.trim().split(/\n\s*\n/).map(para => `<p>${esc(para)}</p>`).join("");
+    $("aboutPhoto").src = SITE.photo;
+    $("aboutPhoto").alt = "Portrait of " + SITE.name;
+
+    /* camera reel: the photo strip scrolls endlessly (pauses on hover) */
+    function buildReel() {
+      const strip = $("strip"), H = strip.clientHeight || 300;
+      const setW = HERO.reduce((t, h) => t + h.w, 0) * (H / 300);      // width of one full set of photos
+      const set = HERO.map(h =>
+        `<div class="group flex-none h-full overflow-hidden" style="aspect-ratio:${h.w} / 300">
+           <img src="${esc(h.src)}" alt="" class="w-full h-full object-cover grayscale scale-100 transition duration-500 ease-out group-hover:grayscale-0 group-hover:scale-110 motion-reduce:transition-none">
+         </div>`).join("");
+      const holes = Math.max(1, Math.round(setW / (H > 200 ? 30 : 20)));
+      strip.innerHTML = `<div class="reel" style="--set:${setW}px;--pitch:${setW / holes}px;animation-duration:${Math.round(setW / 22)}s">${set.repeat(Math.ceil(innerWidth / setW) + 1)}</div>`;
+    }
+    /* read each photo's real shape, so swapping a photo in the images folder resizes its slot automatically */
+    const heroReady = Promise.race([
+      Promise.all(HERO.map(h => new Promise(res => {
+        const im = new Image();
+        im.onload = () => { if (im.naturalWidth && im.naturalHeight) h.w = 300 * im.naturalWidth / im.naturalHeight; res(); };
+        im.onerror = res;
+        im.src = h.src;
+      }))),
+      new Promise(res => setTimeout(res, 3000))
+    ]);
+    heroReady.then(buildReel);
+    let reelW = innerWidth; addEventListener("resize", () => { if (Math.abs(innerWidth - reelW) > 40) { reelW = innerWidth; buildReel(); } });
+
+    /* video helpers */
+    const ytId = u => (u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/) || [])[1];
+    const vimeoId = u => (u.match(/vimeo\.com\/(?:video\/)?(\d+)/) || [])[1];
+    function embedUrl(u) {
+      if (ytId(u)) return "https://www.youtube.com/embed/" + ytId(u) + "?autoplay=1&rel=0&fs=0&playsinline=1";
+      if (vimeoId(u)) return "https://player.vimeo.com/video/" + vimeoId(u) + "?autoplay=1";
+      return "";
+    }
+    const thumbOf = p => p.thumb || (ytId(p.url) ? "https://i.ytimg.com/vi/" + ytId(p.url) + "/hqdefault.jpg" : "");
+
+    const isLocal = u => /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(u);
+    function measure(p) {
+      return new Promise(res => {
+        p._ratio = p.ratio || ((ytId(p.url) || vimeoId(p.url)) ? "16 / 9" : VIDEO_RATIO);
+        if (p.ratio || !isLocal(p.url)) return res();
+        const v = document.createElement("video");
+        const t = setTimeout(res, 3000);
+        v.preload = "metadata"; v.muted = true;
+        v.onloadedmetadata = () => { if (v.videoWidth && v.videoHeight) p._ratio = v.videoWidth + " / " + v.videoHeight; clearTimeout(t); res(); };
+        v.onerror = () => { clearTimeout(t); res(); };
+        v.src = encodeURI(p.url);
+      });
+    }
+    function makeCards() {
+    const cardsHtml = PROJECTS.map((p, i) => {
+      const th = thumbOf(p);
+      const local = /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(p.url);
+      return `
+      <article class="card reveal flex flex-col bg-surface border border-line rounded-[20px] overflow-hidden" data-i="${i}">
+        <div class="vid relative overflow-hidden bg-[#77766F] grid place-items-center text-white" style="aspect-ratio:${FRAME_RATIO}">
+          ${local
+            ? `<video class="bgfill" src="${esc(encodeURI(p.url))}#t=0.1" preload="metadata" muted playsinline disablePictureInPicture aria-hidden="true" tabindex="-1"></video>
+               <video class="fg" src="${esc(encodeURI(p.url))}#t=0.1" preload="metadata" playsinline disablePictureInPicture ${p.thumb ? `poster="${esc(p.thumb)}"` : ""}></video>`
+            : (th ? `<div class="bgfill" style="background-image:url('${esc(th)}')"></div><div class="fg" style="background-image:url('${esc(th)}')"></div>`
+                  : `<span class="tracking-wide text-lg md:text-xl absolute">VIDEO</span>`)}
+          <button type="button" class="play relative w-14 h-14 rounded-full bg-accent grid place-items-center hover:scale-110 transition-transform"
+                  data-embed="${esc(embedUrl(p.url))}" data-url="${esc(p.url)}" data-local="${local ? 1 : 0}" aria-label="Play ${esc(p.title)}">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 ml-1" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+        </div>
+        <div class="txt flex-none overflow-hidden flex items-center px-4 md:px-5 py-4">
+          <h3 class="uppercase font-medium text-lg leading-tight truncate">${esc(p.title)}</h3>
+        </div>
+      </article>`;
+    }).join("");
+    const holder = document.createElement("div");
+    holder.innerHTML = cardsHtml;
+    return [...holder.children];
+    }
+
+    /* ----- video modal ----- */
+    const modal = $("modal"), mCard = $("mCard"), mMedia = $("mMedia");
+    let opener = null, closing = false;
+    function openModal(i, from) {
+      const p = PROJECTS[i];
+      if (!p || !p.url) return;
+      const local = isLocal(p.url), embed = embedUrl(p.url);
+      if (!local && !embed) { window.open(p.url, "_blank", "noopener"); return; }
+      const [a, b] = String(p._ratio).split("/").map(Number);
+      mCard.className = (a / b) < 1 ? "v" : "h";
+      mMedia.style.setProperty("--r", a + " / " + b);
+      $("mTitle").textContent = p.title; $("mText").textContent = p.text;
+      $("mText").style.display = p.text ? "" : "none";
+      const tileVid = from && from.querySelector(".vid");
+      const tv = tileVid && tileVid.querySelector("video.fg");
+      const startAt = tv && tv.dataset.started ? Math.floor(tv.currentTime * 10) / 10 : 0;     // continue where the card stopped
+      if (tv) tv.pause();
+      if (tileVid && tileVid.dataset.orig !== undefined) resetInline(tileVid);          // stop an inline YouTube/Vimeo player
+      mMedia.innerHTML = local
+        ? `<video src="${esc(encodeURI(p.url))}${startAt ? "#t=" + startAt : ""}" controls autoplay playsinline controlsList="nofullscreen" disablePictureInPicture></video>`
+        : `<iframe src="${esc(embed)}" allow="autoplay; picture-in-picture" title="${esc(p.title)}"></iframe>`;
+      const mv0 = mMedia.querySelector("video"); if (mv0) guardVideo(mv0);
+      opener = from || null; closing = false;
+      modal.classList.add("show"); modal.setAttribute("aria-hidden", "false");
+      document.documentElement.style.overflow = "hidden";
+      requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add("open")));
+      $("mClose").focus({ preventScroll: true });
+    }
+    function closeModal() {
+      if (closing || !modal.classList.contains("show")) return;
+      closing = true;
+      modal.classList.remove("open");
+      setTimeout(() => {
+        modal.classList.remove("show"); modal.setAttribute("aria-hidden", "true");
+        const mv = mMedia.querySelector("video"), tv = opener && opener.querySelector(".vid video.fg");
+        if (mv && tv && tv.dataset.started) tv.currentTime = mv.currentTime;     // the card picks up where the modal stopped
+        mMedia.innerHTML = "";                                   // stops the video
+        document.documentElement.style.overflow = "";
+        if (opener) opener.querySelector(".play")?.focus({ preventScroll: true });
+        closing = false;
+      }, 280);
+    }
+    $("mClose").addEventListener("click", closeModal);
+    $("mBackdrop").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    /* The fullscreen button in a card's video controls opens the modal instead of going full screen.
+       Real full screen is always cancelled. */
+    function goModal(card) { if (card && !modal.classList.contains("show")) openModal(+card.dataset.i, card); }
+    function guardVideo(v) {
+      v.addEventListener("webkitbeginfullscreen", () => {                 // iPhone / iPad Safari
+        v.webkitExitFullscreen && v.webkitExitFullscreen();
+        goModal(v.closest(".card"));
+      });
+    }
+    ["fullscreenchange", "webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, () => {
+      const el = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!el) return;
+      const card = el.closest && el.closest(".card");
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      goModal(card);
+    }));
+    $("grid").addEventListener("dblclick", e => {                         // double-click on a playing card video
+      const v = e.target.closest(".vid.live video.fg");
+      if (v) goModal(v.closest(".card"));
+    });
+
+    /* play right on the card */
+    function playInline(i, vid) {
+      const p = PROJECTS[i];
+      if (!p || !p.url) return;
+      const local = isLocal(p.url), embed = embedUrl(p.url);
+      if (!local && !embed) { window.open(p.url, "_blank", "noopener"); return; }
+      if (local) {
+        const v = vid.querySelector("video.fg"); if (!v) return;
+        if (!v.dataset.wired) {                                           // set up once per card
+          v.dataset.wired = "1";
+          guardVideo(v);
+          const bg = vid.querySelector("video.bgfill");
+          v.addEventListener("play", () => {                              // playing: colour, controls on, our play button hidden
+            vid.classList.add("live"); v.controls = true;
+            if (bg) { bg.currentTime = v.currentTime; bg.play().catch(() => {}); }
+          });
+          const idle = () => {                                            // paused or finished: back to the cover look
+            vid.classList.remove("live"); v.controls = false;
+            if (bg) bg.pause();
+          };
+          let down = false;                                               // dragging the timeline briefly pauses the video: don't treat that as a real pause
+          v.addEventListener("pointerdown", () => { down = true; });
+          addEventListener("pointerup", () => { if (down) { down = false; setTimeout(() => { if (v.paused) idle(); }, 250); } });
+          v.addEventListener("pause", () => { if (!down) idle(); });
+          v.addEventListener("ended", idle);
+          if (bg) {
+            v.addEventListener("seeked", () => { bg.currentTime = v.currentTime; });
+            v.addEventListener("timeupdate", () => { if (Math.abs(bg.currentTime - v.currentTime) > 0.4) bg.currentTime = v.currentTime; });
+          }
+        }
+        v.dataset.started = "1";
+        v.play();
+        return;
+      } else {
+        vid.dataset.orig = vid.innerHTML; vid.dataset.bg = vid.style.backgroundImage;
+        vid.style.backgroundImage = "none";
+        vid.querySelector(".play")?.remove(); vid.querySelector("span")?.remove();
+        vid.insertAdjacentHTML("afterbegin", `<iframe src="${esc(embed)}" class="absolute inset-0 w-full h-full" style="border:0" allow="autoplay; picture-in-picture" title="${esc(p.title)}"></iframe>`);
+      }
+      vid.classList.add("live");
+    }
+    function resetInline(vid) {                       // put an inline YouTube/Vimeo tile back to its cover
+      vid.innerHTML = vid.dataset.orig; vid.style.backgroundImage = vid.dataset.bg;
+      vid.classList.remove("live"); delete vid.dataset.orig; delete vid.dataset.bg;
+    }
+
+    $("grid").addEventListener("click", e => {
+      const vid = e.target.closest(".vid");
+      if (!vid) return;
+      const card = vid.closest(".card"), i = +card.dataset.i;
+      if (vid.classList.contains("live")) return;                           // already playing: leave the controls alone
+      playInline(i, vid);                                                   // anywhere else on the card → play here
+    });
+
+    /* contact rows */
+    const icon = d => `<svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    const ICONS = {
+      phone: icon('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>'),
+      mail: icon('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>'),
+      pin: icon('<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>')
+    };
+    const row = (href, text, ic, ext) =>
+      `<li class="border-b border-line"><a href="${esc(href)}" ${ext ? 'target="_blank" rel="noopener"' : ""}
+         class="flex items-center justify-between gap-4 py-3 font-light tracking-[0.08em] text-base md:text-lg hover:text-accent">
+         <span class="break-all">${esc(text)}</span>${ic}</a></li>`;
+    $("contactList").innerHTML =
+      row("tel:" + SITE.phone.replace(/[^+\d]/g, ""), SITE.phone, ICONS.phone) +
+      row("mailto:" + SITE.email, SITE.email, ICONS.mail) +
+      row("https://www.google.com/maps/search/" + encodeURIComponent(SITE.location), SITE.location, ICONS.pin, true);
+
+    /* theme toggle */
+    $("themeBtn").addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+    });
+
+    /* EVEN GRID: every card has the same frame shape, so the section is balanced whatever the videos' shapes */
+    function startGrid(CARDS) {
+      const grid = $("grid");
+      const setCols = () => {
+        const W = grid.clientWidth;
+        grid.style.setProperty("--cols", W < 560 ? 1 : (W < 1000 ? Math.min(2, COLUMNS) : COLUMNS));
+      };
+      setCols(); addEventListener("resize", setCols);
+      CARDS.forEach(c => grid.appendChild(c));
+
+      /* soft reveal */
+      const show = c => c.classList.add("in");
+      if (!("IntersectionObserver" in window)) { CARDS.forEach(show); return; }
+      const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } }), { threshold: 0.1 });
+      CARDS.forEach(c => io.observe(c));
+    }
+    Promise.all(PROJECTS.map(measure)).then(() => startGrid(makeCards()));
+
+    /* 5. profile photo drifts slower than the page (parallax) */
+    (function () {
+      const img = $("aboutPhoto");
+      if (!img || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const ZOOM = 1.24, SHIFT = 46;                    // zoom hides the edges; SHIFT = max travel in px
+      let tick = false;
+      function upd() {
+        tick = false;
+        const r = img.parentElement.getBoundingClientRect();
+        // -1 when the photo is entering at the bottom of the screen, +1 when it leaves at the top
+        const p = (innerHeight / 2 - (r.top + r.height / 2)) / (innerHeight / 2 + r.height / 2);
+        img.style.transform = "translate3d(0," + (Math.max(-1, Math.min(1, p)) * SHIFT) + "px,0) scale(" + ZOOM + ")";
+      }
+      addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+      addEventListener("resize", upd); upd();
+    })();
+  </script>
+</body>
+</html>
